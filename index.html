@@ -36,21 +36,53 @@
         <h3 class="kicker">Before we start</h3>
         <p class="slide-topic">Hi, <strong>quick intro</strong> first</p>
         <div class="content">
-          <div class="profile">
-            <div class="avatar">
-              <p>photo<br>later</p>
+          <div class="bio">
+            <div class="bio-photos">
+              <img class="bio-portrait" src="assets/portrait.jpg" alt="Portrait">
+              <div class="bio-view">
+                <img src="assets/office-view.jpg" alt="Kuala Lumpur from the office window, with KL Tower and the Petronas Towers in cloud">
+                <p>The view from the office</p>
+              </div>
             </div>
-            <div>
-              <p class="name blank">Your name</p>
-              <p class="blank text-lg">Your programme, role, or the team you're with</p>
-              <p class="text-lg" style="margin-top: 16px;">What I actually build: <strong class="blank">one honest line — what I build, for who</strong></p>
-              <p class="text-lg" style="margin-top: 8px;">Why I'm talking about this: <strong class="blank">why I picked agentic engineering, not just a list of AI models</strong></p>
+            <div class="bio-path">
+              <div class="bio-step">
+                <p class="when">2017 – 2021</p>
+                <div>
+                  <p class="where">CS230 · UiTM Jasin</p>
+                </div>
+              </div>
+              <div class="bio-step">
+                <p class="when">2021</p>
+                <div>
+                  <p class="where">PETRONAS · PROTEGE</p>
+                </div>
+              </div>
+              <div class="bio-step">
+                <p class="when">2022 – 2023</p>
+                <div>
+                  <p class="where">Maybank</p>
+                  <p class="role">Software Developer</p>
+                </div>
+              </div>
+              <div class="bio-step now">
+                <p class="when">2024 – 2026</p>
+                <div>
+                  <p class="where">Permodalan Nasional Berhad</p>
+                  <p class="role">Full Stack Software Developer · PNB</p>
+                </div>
+                <p class="now-tag">Now</p>
+              </div>
+              <div class="bio-step open">
+                <p class="when">2027</p>
+                <div>
+                  <p class="where">??</p>
+                </div>
+              </div>
             </div>
           </div>
-          <p class="text-muted" style="margin-top: 22px;">Placeholder for now. Swap in your real lines before the talk — nothing else in the deck depends on them.</p>
         </div>
         <aside class="notes">
-          Stop on this slide and introduce yourself in your own words. Do not read the placeholders. If the bio is still blank on the day, skip the written lines and speak it.
+          Walk the path in one breath: CS230 at UiTM Jasin, PROTEGE at PETRONAS, software developer at Maybank, then full stack at PNB. The office photo is the view from that desk. Stop on 2027. The question marks are the point — the rest of the talk is why the next step is hard to call.
         </aside>
       </section>
 
@@ -66,7 +98,7 @@
             <p class="flow-arrow">→</p>
             <div class="card">
               <h3><i class="fa-solid fa-compass"></i> 02 · Definition</h3>
-              <p>What “agentic” really means, and when you do (and don't) need one.</p>
+              <p>What “agentic” really means, the names the work picked up, and when you do (and don't) need one.</p>
             </div>
             <p class="flow-arrow">→</p>
             <div class="card">
@@ -430,6 +462,65 @@
             <div class="layer"><h3>6 · A human</h3><p>You accept or reject the diff. The agent can open a pull request, but it won't merge it.</p></div>
           </div>
         </div>
+      </section>
+
+      <section id="craft-names">
+        <h3 class="kicker">02 · How the work got named</h3>
+        <p class="slide-topic">From the <strong>prompt</strong> to the <strong>loop</strong></p>
+        <div class="content">
+          <div class="path4">
+            <div class="step">
+              <h3>Prompt</h3>
+              <p>The words you type. In 2022, that was the whole job.</p>
+            </div>
+            <p class="flow-arrow">→</p>
+            <div class="step">
+              <h3>Context</h3>
+              <p>Files, rules, and the last result. The prompt is only one piece of the window.</p>
+            </div>
+            <p class="flow-arrow">→</p>
+            <div class="step tool">
+              <h3>Harness</h3>
+              <p>The box around the model. Tools, who is allowed to use them, logs, and a stop button.</p>
+            </div>
+            <p class="flow-arrow">→</p>
+            <div class="step human">
+              <h3>Loop</h3>
+              <p>It acts, sees what happened, and goes again. That is the agent.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Walk it as a timeline of the craft, not four products. Prompt engineering is the sentence. Context engineering is everything else you put in front of the model. Harness engineering is the runtime and the guard around it. Loop engineering is the definition from earlier: act, check, go again. The next section is where you build that yourself.
+        </aside>
+      </section>
+
+      <section id="craft-words">
+        <h3 class="kicker">02 · Words in the air</h3>
+        <p class="slide-topic">Names you'll <strong>keep hearing</strong></p>
+        <div class="content">
+          <div class="logos" style="grid-template-columns: repeat(4, 1fr);">
+            <div class="logo">
+              <p>SKILL.md</p>
+              <p class="role">A file that teaches the agent one job. People also write it skills.md.</p>
+            </div>
+            <div class="logo">
+              <p>MCP</p>
+              <p class="role">The plug for tools. Files, databases, and APIs. You already met it in 2024.</p>
+            </div>
+            <div class="logo">
+              <p>AGENTS.md</p>
+              <p class="role">The rulebook in the repo. The shop demo uses this.</p>
+            </div>
+            <div class="logo">
+              <p>Guardrails</p>
+              <p class="role">What the model is not allowed to say or do.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Do not add A2A or evals. Those stay off this slide. SKILL.md is the file name students will see; skills.md is the same idea written loosely. MCP was on the 2024 slide. AGENTS.md is the rule file on the Cursor map and in the shop.
+        </aside>
       </section>
 
       <section id="divider-3" class="section-divider" data-state="is-section-divider">
