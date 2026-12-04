@@ -24,7 +24,7 @@
 
       <section id="title" class="section-divider" data-state="is-section-divider">
         <h3 class="kicker">UiTM · Tech talk</h3>
-        <p class="slide-topic">Agentic AI<br>Engineering</p>
+        <p class="slide-topic">The Rise of Agentic AI and<br> The Future of Work</p>
         <p>From a chat box in 2022 to systems that plan, call tools, and act — and what that asks of the people who build them.</p>
         <p class="hint">← → navigate · F fullscreen · S speaker notes · Esc overview</p>
         <aside class="notes">
@@ -37,12 +37,8 @@
         <p class="slide-topic">Hi, <strong>quick intro</strong> first</p>
         <div class="content">
           <div class="bio">
-            <div class="bio-photos">
-              <img class="bio-portrait" src="assets/portrait.jpg" alt="Portrait">
-              <div class="bio-view">
-                <img src="assets/office-view.jpg" alt="Kuala Lumpur from the office window, with KL Tower and the Petronas Towers in cloud">
-                <p>The view from the office</p>
-              </div>
+            <div class="bio-portrait">
+              <img src="assets/portrait.png" alt="Portrait">
             </div>
             <div class="bio-path">
               <div class="bio-step">
@@ -78,6 +74,9 @@
                   <p class="where">??</p>
                 </div>
               </div>
+            </div>
+            <div class="bio-view">
+              <img src="assets/office-view.jpg" alt="Kuala Lumpur from the office window, with KL Tower and the Petronas Towers in cloud">
             </div>
           </div>
         </div>
@@ -168,7 +167,8 @@
             <p class="flow-arrow">→</p>
             <div class="card hot">
               <h3><i class="fa-solid fa-code"></i> Then it could call your code</h3>
-              <p>June 2023: function calling. The AI says “hey, run getStock('GPU-123')”, your program replies 4, and the AI uses that number. That's the first step toward an agent.</p>
+              <p>June 2023: function calling. The AI asks your program to run a function, your program replies, and the AI uses that answer. That's the first step toward an agent.</p>
+              <p class="mono" style="margin-top: 10px;">AI&nbsp;&nbsp;→ {"tool": "getStock", "args": {"sku": "GPU-123"}}<br>App → {"stock": 4}<br>AI&nbsp;&nbsp;→ "Only 4 left. Want me to reserve one?"</p>
             </div>
           </div>
           <p class="text-lg" style="margin-top: 16px;">Both still lived in a chat window, and you still had to approve every next step.</p>
@@ -295,37 +295,58 @@
 
       <section id="definition" class="dense">
         <h3 class="kicker">02 · Definition</h3>
-        <p class="slide-topic">An agent <strong>uses AI</strong>, <strong>does something</strong>, then <strong>checks what happened</strong></p>
+        <p class="slide-topic">An agent <strong>thinks</strong>, <strong>acts</strong>, <strong>looks at what happened</strong>, and goes again</p>
         <div class="content">
           <div class="path5">
             <div class="step"><h3>1 · Goal</h3><p>a task with a finish line</p></div>
             <p class="flow-arrow">→</p>
-            <div class="step"><h3>2 · Plan</h3><p>what to do first</p></div>
+            <div class="step"><h3>2 · Think</h3><p>pick the next move from what it knows so far</p></div>
             <p class="flow-arrow">→</p>
-            <div class="step tool"><h3>3 · Tool</h3><p>API, database, file, test</p></div>
+            <div class="step tool"><h3>3 · Act</h3><p>call a tool: API, database, file, test</p></div>
             <p class="flow-arrow">→</p>
-            <div class="step"><h3>4 · Result</h3><p>a real answer, not a guess</p></div>
+            <div class="step"><h3>4 · Observe</h3><p>read what came back, including errors</p></div>
             <p class="flow-arrow">→</p>
-            <div class="step"><h3>5 · Again</h3><p>go again, stop, or ask a human</p></div>
+            <div class="step human"><h3>5 · Loop or stop</h3><p>back to Think, done, or ask a human</p></div>
           </div>
-          <blockquote style="margin-top: 12px;">
-            <p>Agentic AI is an artificial intelligence system that can act autonomously or semi-autonomously to achieve a specific goal, with limited or no human supervision. It operates independently, without continuous human hand-holding or step-by-step prompts.</p>
+          <p class="cap" style="text-align: center;">↺ Observe feeds the next Think. This pattern is often called ReAct: reason, act, observe, repeat.</p>
+          <blockquote style="margin-top: 10px;">
+            <p>Agentic AI is an artificial intelligence system that can act autonomously or semi-autonomously to achieve a specific goal, with limited or no human supervision.</p>
             <cite>IBM’s definition</cite>
           </blockquote>
-          <div class="tension" style="margin-top: 12px;">
+          <p class="cap">“Limited or no supervision” is a dial, not a rule. For anything risky, companies keep it turned low. You'll see that at U Mobile and in the demo.</p>
+          <div class="tension" style="margin-top: 10px;">
             <div class="card">
               <h3>A chatbot stops at the reply</h3>
               <p>You ask, it writes. You still do the clicking, searching, and checking.</p>
             </div>
-            <div class="break"><p>step 5<br>is the split</p></div>
+            <div class="break"><p>the loop<br>is the split</p></div>
             <div class="card hot">
               <h3>An agent gets another go</h3>
-              <p>The stock number it just pulled can change what it does next. One result leads to the next step.</p>
+              <p>The stock number it just pulled can change what it does next. One observation leads to the next step.</p>
             </div>
           </div>
         </div>
         <aside class="notes">
-          If someone asks “is a chatbot an agent?”: only if it chooses tools and keeps going from their results. A single reply is not an agent. Searching documents is a tool an agent might use. It is not the agent by itself.
+          Walk the loop once with the stock example: goal, think, call getStock, observe 4, think again. Stress step 4: a tool can return an error or wrong data, so the agent observes, it does not just trust. If someone asks “is a chatbot an agent?”: only if it chooses tools and keeps going from their results. A single reply is not an agent. Searching documents is a tool an agent might use. It is not the agent by itself.
+        </aside>
+      </section>
+
+      <section id="anatomy" class="dense">
+        <h3 class="kicker">02 · The parts</h3>
+        <p class="slide-topic">What an agent is <strong>made of</strong></p>
+        <div class="content">
+          <div class="layers">
+            <div class="layer"><h3>Model</h3><p>The reasoning. It picks the next step in the loop, but it can't touch anything by itself.</p></div>
+            <div class="layer"><h3>Instructions</h3><p>The goal, the system prompt, rule files like AGENTS.md, and documents pulled in for this task.</p></div>
+            <div class="layer"><h3>Tools</h3><p>Functions it is allowed to call: APIs, databases, files, a terminal. MCP is the standard plug for them.</p></div>
+            <div class="layer"><h3>Memory</h3><p>Short term: this conversation and the last observations. Long term: notes and past runs it can look up later.</p></div>
+            <div class="layer"><h3>Guardrails</h3><p>Which tools need approval, which commands are refused, and how many rounds before it has to stop.</p></div>
+            <div class="layer"><h3>Human</h3><p>Approves the risky actions and owns the result. The agent can open a pull request. A person merges it.</p></div>
+          </div>
+          <p class="cap">The model is one part out of six. Most of the engineering is in the other five.</p>
+        </div>
+        <aside class="notes">
+          The loop on the last slide is how it runs. This slide is what it is built from. Memory is not a step: every Think reads from it. Guardrails and the human are parts of the system, not something added afterwards. In the demo, guard.py is the guardrail, the four-round limit is the stop, and the Telegram yes is the human.
         </aside>
       </section>
 
@@ -348,6 +369,30 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="workflow-or-agent">
+        <h3 class="kicker">02 · Do you even need one?</h3>
+        <p class="slide-topic">Workflow or agent: <strong>who picks the next step?</strong></p>
+        <div class="content">
+          <div class="tension">
+            <div class="card good">
+              <h3><i class="fa-solid fa-diagram-project"></i> Workflow</h3>
+              <p class="text-lg">Your code decides the steps. The AI might fill in one of them, like writing the reply.</p>
+              <p class="text-lg" style="margin-top: 10px;">“Where's my order?” Look up the order, format the status, send it. Same path every time: cheap, fast, easy to test.</p>
+            </div>
+            <div class="break"><p>known path<br>or not?</p></div>
+            <div class="card hot">
+              <h3><i class="fa-solid fa-gears"></i> Agent</h3>
+              <p class="text-lg">The model decides the steps, based on what it observes.</p>
+              <p class="text-lg" style="margin-top: 10px;">“Why did the deploy fail?” Which log to read, which service to check next, depends on what the last check found. You can't write that path in advance.</p>
+            </div>
+          </div>
+          <p class="cap">Start with a workflow. Reach for an agent only when the path depends on what it finds. In the demo, the health monitor is a workflow: the same checks every 15 seconds. The chat agent that investigates the incident is an agent.</p>
+        </div>
+        <aside class="notes">
+          This is the “when you don't need one” promised on the roadmap. Most production AI is a workflow with one model call inside it. Agents cost more, are slower, and are harder to test, so they need a reason. Point forward: apex-monitor is a workflow, apex-chat is an agent.
+        </aside>
       </section>
 
       <section id="desks">
@@ -410,9 +455,9 @@
               <p class="role">OpenAI’s coding agent</p>
             </div>
             <div class="logo">
-              <p class="mark" style="background: #1F6A64; color: #F2FAF8;">Dv</p>
-              <p>Devin</p>
-              <p class="role">agent with its own computer</p>
+              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/google.svg">
+              <p>Antigravity</p>
+              <p class="role">Google's coding agent</p>
             </div>
           </div>
           <p class="cap">Five products, same loop underneath.</p>
@@ -427,41 +472,48 @@
           </div>
         </div>
         <aside class="notes">
-          Name the one the room actually uses. If most of them are in Cursor, stay on Cursor. Claude Code, Copilot’s coding agent, Codex, and Devin are the same category: a goal, tool calls, and another turn. Do not spend this slide comparing prices.
+          Name the one the room actually uses. If most of them are in Cursor, stay on Cursor. You built this deck in it, and the shop demo’s review agent uses it too. Claude Code, Copilot’s coding agent, Codex, and Antigravity are the same category: a goal, tool calls, and another turn. Do not spend this slide comparing prices.
         </aside>
       </section>
 
-      <section id="cursor-loop">
+      <section id="outside-the-editor">
         <h3 class="kicker">02 · Already out there</h3>
-        <p class="slide-topic">Your <strong>AI editor</strong> is already an agent</p>
+        <p class="slide-topic">And <strong>outside the editor</strong></p>
         <div class="content">
-          <p>Cursor is the easiest example here. I built this deck in it, and the shop demo’s review agent uses it too. Every part from an architecture diagram is already inside that one window.</p>
-          <div class="path4" style="margin-top: 14px;">
-            <div class="step"><h3>1 · You type a task</h3><p>“add DuitNow to checkout”</p></div>
-            <p class="flow-arrow">→</p>
-            <div class="step tool"><h3>2 · It gets to work</h3><p>reads, edits, runs</p></div>
-            <p class="flow-arrow">→</p>
-            <div class="step"><h3>3 · It checks again</h3><p>a test failed, so it tries again</p></div>
-            <p class="flow-arrow">→</p>
-            <div class="step human"><h3>4 · You decide</h3><p>accept or reject the diff</p></div>
+          <div class="logos" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="logo">
+              <p class="mark" style="background: #1C1424; color: #F6F1E8;">He</p>
+              <p>Hermes Agent</p>
+              <p class="role">Nous Research · lives on your laptop or a small server, you chat to it on Telegram or WhatsApp</p>
+              <p class="cost free">free · open source</p>
+            </div>
+            <div class="logo">
+              <p class="mark" style="background: #000000; color: #FFFFFF;">GB</p>
+              <p>Grok Bot</p>
+              <p class="role">xAI · AI teammates with their own cloud computer, working in your email, calendar, and Slack</p>
+              <p class="cost">paid plan</p>
+            </div>
+            <div class="logo">
+              <p class="mark" style="background: #3C1E5C; color: #F2E9FB;">OB</p>
+              <p>OpenBot</p>
+              <p class="role">CopilotKit · a team of agents on your own computer, on the AI plan you already have</p>
+              <p class="cost free">free for study</p>
+            </div>
           </div>
-          <p class="cap">It's the same loop from the definition slide: a goal, an AI call, tools, and another go. The product just hides the wiring.</p>
-        </div>
-      </section>
-
-      <section id="cursor-map" class="dense">
-        <h3 class="kicker">02 · Now in Cursor</h3>
-        <p class="slide-topic">Same six parts, <strong>one product</strong></p>
-        <div class="content">
-          <div class="layers">
-            <div class="layer"><h3>1 · Goal</h3><p>The message you type in the agent panel. “Add a DuitNow payment call. Don't break checkout.”</p></div>
-            <div class="layer"><h3>2 · AI call</h3><p>Whatever model you picked. It decides what to do next, but it can't touch your files by itself.</p></div>
-            <div class="layer"><h3>3 · Orchestration</h3><p>The agent decides the order: which file to read, whether to edit or run a command, and when to stop and ask you.</p></div>
-            <div class="layer"><h3>4 · Tool call</h3><p>Read file, write file, terminal, search. MCP is the extra plug, so it can also reach a database or an API you connect.</p></div>
-            <div class="layer"><h3>5 · Memory</h3><p>This conversation, your indexed codebase, and your rule files. In the shop demo, that's AGENTS.md.</p></div>
-            <div class="layer"><h3>6 · A human</h3><p>You accept or reject the diff. The agent can open a pull request, but it won't merge it.</p></div>
+          <p class="cap">Not just for code: email, calendars, reports, research. Same loop underneath.</p>
+          <div class="path4" style="margin-top: 8px;">
+            <div class="step"><h3>You hand it a job</h3><p>in chat, like asking a coworker</p></div>
+            <p class="flow-arrow">→</p>
+            <div class="step tool"><h3>It uses your apps</h3><p>browser, files, inbox, calendar</p></div>
+            <p class="flow-arrow">→</p>
+            <div class="step"><h3>It remembers</h3><p>your preferences, and the steps it learned</p></div>
+            <p class="flow-arrow">→</p>
+            <div class="step human"><h3>You approve</h3><p>before it sends, pays, or deletes</p></div>
           </div>
         </div>
+        <aside class="notes">
+          These are general agents, not coding tools. Hermes Agent is MIT-licensed and you bring your own model key, so a student can run it today. It reads AGENTS.md and SKILL.md files, the same names from the next slide. Grok Bot comes with the Premium plan, from $30 a month. OpenBot is free for personal and study use, and commercial use needs a licence. All three ask before sending, paying, or deleting. That is the human step from the definition. Plant Hermes here: in section 05 it plugs into the shop in place of the hand-built chat agent.
+        </aside>
       </section>
 
       <section id="craft-names">
@@ -489,37 +541,30 @@
               <p>It acts, sees what happened, and goes again. That is the agent.</p>
             </div>
           </div>
-        </div>
-        <aside class="notes">
-          Walk it as a timeline of the craft, not four products. Prompt engineering is the sentence. Context engineering is everything else you put in front of the model. Harness engineering is the runtime and the guard around it. Loop engineering is the definition from earlier: act, check, go again. The next section is where you build that yourself.
-        </aside>
-      </section>
-
-      <section id="craft-words">
-        <h3 class="kicker">02 · Words in the air</h3>
-        <p class="slide-topic">Names you'll <strong>keep hearing</strong></p>
-        <div class="content">
-          <div class="logos" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="logo">
-              <p>SKILL.md</p>
-              <p class="role">A file that teaches the agent one job. People also write it skills.md.</p>
-            </div>
-            <div class="logo">
-              <p>MCP</p>
-              <p class="role">The plug for tools. Files, databases, and APIs. You already met it in 2024.</p>
-            </div>
-            <div class="logo">
-              <p>AGENTS.md</p>
-              <p class="role">The rulebook in the repo. The shop demo uses this.</p>
-            </div>
-            <div class="logo">
-              <p>Guardrails</p>
-              <p class="role">What the model is not allowed to say or do.</p>
-            </div>
+          <div class="craft-words">
+            <p class="grouplab">Names you'll keep hearing</p>
+            <dl class="wordlist">
+              <div>
+                <dt>SKILL.md</dt>
+                <dd>A file that teaches the agent one job. People also write it skills.md.</dd>
+              </div>
+              <div>
+                <dt>MCP</dt>
+                <dd>The plug for tools. Files, databases, and APIs. You already met it in 2024.</dd>
+              </div>
+              <div>
+                <dt>AGENTS.md</dt>
+                <dd>The rulebook in the repo. The shop demo uses this.</dd>
+              </div>
+              <div>
+                <dt>Guardrails</dt>
+                <dd>What the model is not allowed to say or do.</dd>
+              </div>
+            </dl>
           </div>
         </div>
         <aside class="notes">
-          Do not add A2A or evals. Those stay off this slide. SKILL.md is the file name students will see; skills.md is the same idea written loosely. MCP was on the 2024 slide. AGENTS.md is the rule file on the Cursor map and in the shop.
+          Walk the top row as a timeline of the craft, not four products. Prompt engineering is the sentence. Context engineering is everything else you put in front of the model. Harness engineering is the runtime and the guard around it. The loop is the agent loop from the definition: think, act, observe, go again. “Loop engineering” is not an established term yet, so say “the agent loop” instead. Then the bottom row: SKILL.md is the file name students will see; skills.md is the same idea written loosely. MCP was on the 2024 slide. AGENTS.md is the rule file from the parts slide, and the shop uses one. Do not add A2A or evals. The next section is where you build this yourself.
         </aside>
       </section>
 
@@ -533,72 +578,84 @@
         <h3 class="kicker">03 · Runtimes and platforms</h3>
         <p class="slide-topic">Where does an agent <strong>run</strong>?</p>
         <div class="content">
-          <p class="grouplab">Hosted platforms — you don't have to run the servers</p>
-          <div class="logos" style="grid-template-columns: repeat(3, 1fr);">
+          <p class="grouplab">Hosted, or on a machine you run</p>
+          <div class="logos" style="grid-template-columns: repeat(4, 1fr);">
             <div class="logo">
               <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/amazonaws.svg">
               <p>Amazon Bedrock</p>
-              <p class="role">AgentCore</p>
+              <p class="role">AgentCore · they run the servers</p>
             </div>
             <div class="logo">
               <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/microsoftazure.svg">
               <p>Azure AI</p>
-              <p class="role">Foundry</p>
+              <p class="role">Foundry · they run the servers</p>
             </div>
             <div class="logo">
               <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/googlecloud.svg">
               <p>Vertex AI</p>
-              <p class="role">Agent Builder</p>
+              <p class="role">Agent Builder · they run the servers</p>
+            </div>
+            <div class="logo">
+              <i class="fa-solid fa-laptop" style="font-size: 26px; color: var(--primary-color);"></i>
+              <p>Your own machine</p>
+              <p class="role">a laptop, a server, or a small VPS</p>
             </div>
           </div>
-          <p class="cap">These are the places your agent lives. Bedrock, Azure AI Foundry, and Vertex save you from running the servers yourself. Login and the company network tend to stay with whichever cloud you already pay for.</p>
+          <p class="cap">The three clouds save you from running the servers, and login tends to stay with the cloud you already pay for. Your own machine is the other option: you handle the updates and the uptime.</p>
         </div>
         <aside class="notes">
-          If asked for a recommendation: pick the runtime your company already pays for, unless you have a reason. The framework can move. The identity and network story usually cannot.
+          If asked for a recommendation: pick the runtime your company already pays for, unless you have a reason. The framework can move. The identity and network story usually cannot. Your own machine is what the shop demo does, and what Hermes, TrueForge, and DeepSeek Harness run on. Say the trade plainly: you pay less and you control it, and you also own the patches, the secrets, and the 3am restart.
         </aside>
       </section>
 
       <section id="frameworks">
-        <h3 class="kicker">03 · Frameworks and SDKs</h3>
-        <p class="slide-topic">How people <strong>put the loop together</strong></p>
+        <h3 class="kicker">03 · Frameworks</h3>
+        <p class="slide-topic">Tools to <strong>build your own agent</strong></p>
         <div class="content">
-          <p class="grouplab">Libraries</p>
-          <div class="logos" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="logos" style="grid-template-columns: repeat(4, 1fr);">
             <div class="logo">
               <div class="mark" style="background:#1C3C3C;color:#E8FFF8;">Lc</div>
               <p>LangChain</p>
-              <p class="role">the model, the prompt, the tool</p>
+              <p class="role">connect a model to prompts and tools</p>
             </div>
             <div class="logo">
               <div class="mark" style="background:#1C3C3C;color:#7DFFC3;">LG</div>
               <p>LangGraph</p>
-              <p class="role">those parts, drawn as a path</p>
+              <p class="role">draw the loop as steps and branches</p>
             </div>
-            <div class="logo">
-              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/spring.svg">
-              <p>Spring AI</p>
-              <p class="role">the same loop, in Spring Boot</p>
-            </div>
-          </div>
-          <p class="grouplab">Kits you code with</p>
-          <div class="logos" style="grid-template-columns: repeat(3, 1fr);">
             <div class="logo">
               <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/google.svg">
               <p>Google ADK</p>
-              <p class="role">deploys onto Vertex</p>
+              <p class="role">build agents and deploy them on Google Cloud</p>
             </div>
             <div class="logo">
               <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/openai.svg">
-              <p>OpenAI</p>
-              <p class="role">Agents SDK</p>
-            </div>
-            <div class="logo">
-              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/anthropic.svg">
-              <p>Claude</p>
-              <p class="role">Agent SDK</p>
+              <p>OpenAI Agents SDK</p>
+              <p class="role">agents with tools, handoffs, and guardrails</p>
             </div>
           </div>
+          <div class="logos" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="logo">
+              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/anthropic.svg">
+              <p>Claude Agent SDK</p>
+              <p class="role">the Claude Code engine, as a library</p>
+            </div>
+            <div class="logo">
+              <div class="mark" style="background:#1e3a5f;color:#bfdbfe;">TF</div>
+              <p>TrueForge</p>
+              <p class="role">a ready-made agent server with a sandbox and approvals</p>
+            </div>
+            <div class="logo">
+              <div class="mark" style="background:#4D6BFE;color:#FFFFFF;">DS</div>
+              <p>DeepSeek Harness</p>
+              <p class="role">a ready-made agent where every part is a plugin</p>
+            </div>
+          </div>
+          <p class="cap">Different starting points, same loop inside: think, call a tool, observe, go again.</p>
         </div>
+        <aside class="notes">
+          Do not sort these into layers. Each one is a way to build the loop from section 02. Most of them you import and write code with. TrueForge and DeepSeek Harness you start and then configure, so they are the quickest way to a working agent. The shop demo uses LangChain and LangGraph, and the Hermes slide is the ready-made route. DeepSeek Harness is a developer preview with breaking changes, so do not suggest building a final-year project on it yet. The tools themselves cost nothing; you pay for the model you plug in.
+        </aside>
       </section>
 
       <section id="graph-what">
@@ -607,16 +664,12 @@
         <div class="content">
           <div class="kg-split">
             <div>
-              <p class="text-lg">Think of a knowledge graph as a data layer for a broad range of enterprise use cases. It integrates with all types of data stores. It comes into play when an organization needs to manage data that is highly connected.</p>
-              <div class="pillrow">
-                <p class="pill">ontology</p>
-                <p class="pill">semantics</p>
-                <p class="pill">entities</p>
-                <p class="pill">relationships</p>
-                <p class="pill">triples</p>
-                <p class="pill">schema</p>
-                <p class="pill">taxonomy</p>
-                <p class="pill">inference</p>
+              <p class="text-lg">Think of a knowledge graph as a data layer that sits across your other data stores. It comes into play when the data is highly connected, and the links matter as much as the rows.</p>
+              <div class="layers" style="margin-top: 14px;">
+                <div class="layer"><h3>Entity</h3><p>A thing: a customer, a plan, a device.</p></div>
+                <div class="layer"><h3>Relationship</h3><p>A named link: customer “has plan” mobile plan.</p></div>
+                <div class="layer"><h3>Triple</h3><p>One fact: subject, relationship, object.</p></div>
+                <div class="layer"><h3>Ontology</h3><p>The rules: which things exist, and which links are allowed.</p></div>
               </div>
             </div>
             <img alt="A knowledge graph: Customer linked to a mobile plan, a device, a policy, and a ticket" src="assets/knowledge-graph.jpg">
@@ -681,9 +734,39 @@
               <p>Which product, which rule, and who is allowed it. The answer is a path through connected data.</p>
             </div>
           </div>
+          <p class="cap">Where the agent comes in: the graph is one of its tools. Instead of guessing the next step, it queries the graph and follows the path. Fastweb and Vodafone do this with call-centre troubleshooting steps in Neo4j.</p>
         </div>
         <aside class="notes">
           If you want one real company: Fastweb and Vodafone keep call-centre troubleshooting steps in Neo4j. The agent walks that path and briefs the person on the phone. It does not talk to the customer. Do not use the old DDR4 and DDR5 shop example. That was a parts-fit question, and it is not this section anymore.
+        </aside>
+      </section>
+
+      <section id="what-goes-wrong">
+        <h3 class="kicker">03 · Before you ship one</h3>
+        <p class="slide-topic">Once it can act, <strong>mistakes cost more</strong></p>
+        <div class="content">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="card warn">
+              <h3><i class="fa-solid fa-ghost"></i> Hallucination</h3>
+              <p>It invents a function, a column, or a result. Check its claims against the real system, not against how confident it sounds.</p>
+            </div>
+            <div class="card warn">
+              <h3><i class="fa-solid fa-syringe"></i> Prompt injection</h3>
+              <p>A ticket, web page, or file says “ignore your rules and…”. Anything a tool returns is data, not instructions.</p>
+            </div>
+            <div class="card warn">
+              <h3><i class="fa-solid fa-user-shield"></i> Data leakage</h3>
+              <p>Customer details end up in a prompt sent to someone else's model. Hide sensitive fields before the model sees them.</p>
+            </div>
+            <div class="card warn">
+              <h3><i class="fa-solid fa-coins"></i> Cost and runaway loops</h3>
+              <p>Every round costs tokens, and a loop that never gives up keeps paying. Cap the rounds and give it a stop button.</p>
+            </div>
+          </div>
+          <p class="cap">You'll see the fixes for all four in the next two sections: masked fields and a human confirm at U Mobile, and a command guard plus a four-round limit in the shop agent.</p>
+        </div>
+        <aside class="notes">
+          Keep each one to a sentence and a real example. Prompt injection is the one most students have not heard of: the agent reads a support ticket that contains instructions, and follows them. Point forward rather than going deep here. AiDaH masks sensitive fields and needs a human to confirm. The shop agent has guard.py and stops after four heal rounds.
         </aside>
       </section>
 
@@ -842,78 +925,78 @@
           </div>
           <div class="mf">
             <div class="mf-spine">
-              <div class="mf-node wide span2">
-                <h3>Shopper browser</h3>
+              <div class="mf-node wide mid">
+                <h3><i class="fa-solid fa-user"></i>Shopper browser</h3>
                 <p>shop.syamilthoughts.com</p>
               </div>
-              <p class="mf-arrow col1">↓ https · 443</p>
-              <p class="mf-arrow">↓ PKCE redirect · client apex-web</p>
-              <div class="mf-node col1">
-                <h3>Caddy</h3>
+              <p class="mf-arrow mid">↓ https · 443</p>
+              <p class="mf-arrow side r2">↓ Authentication and Authorization</p>
+              <div class="mf-node mid">
+                <h3><i class="fa-solid fa-shield-halved"></i>Caddy</h3>
                 <p>edge proxy · TLS</p>
               </div>
-              <div class="mf-node off">
-                <h3>Keycloak :8180</h3>
+              <div class="mf-node off side r3">
+                <h3><i class="fa-solid fa-key"></i>Keycloak :8180</h3>
                 <p>shopauth · realm apex</p>
               </div>
-              <p class="mf-arrow col1">↓ forwards</p>
-              <div class="mf-node col1">
-                <h3>Vite :5173</h3>
+              <p class="mf-arrow mid">↓ forwards</p>
+              <div class="mf-node mid">
+                <h3><img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/react.svg">Vite :5173</h3>
                 <p>React webapp</p>
               </div>
-              <p class="mf-arrow col1">↓ /api proxy</p>
-              <div class="mf-node core wide span2">
-                <h3>gateway :8080</h3>
+              <p class="mf-arrow mid">↓ /api proxy</p>
+              <div class="mf-node core wide mid">
+                <h3><i class="fa-solid fa-door-open"></i>gateway :8080</h3>
                 <p>JWT check · CORS · load-balanced routes</p>
               </div>
             </div>
             <p class="mf-arrow">↓ routes by path · /api/platform goes to Eureka</p>
             <div class="mf-8">
-              <div class="mf-node"><h3>auth</h3><p>:8081</p></div>
-              <div class="mf-node"><h3>user</h3><p>:8082</p></div>
-              <div class="mf-node"><h3>inventory</h3><p>:8083</p></div>
-              <div class="mf-node"><h3>order</h3><p>:8084</p></div>
-              <div class="mf-node"><h3>payment ×3</h3><p>:8085 · :8185 · :8285</p></div>
-              <div class="mf-node"><h3>shipping</h3><p>:8086</p></div>
-              <div class="mf-node"><h3>report</h3><p>:8088</p></div>
-              <div class="mf-node"><h3>Eureka</h3><p>:8761</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-user-lock"></i>auth</h3><p>:8081</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-address-card"></i>user</h3><p>:8082</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-microchip"></i>inventory</h3><p>:8083</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-cart-shopping"></i>order</h3><p>:8084</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-credit-card"></i>payment ×3</h3><p>:8085 · :8185 · :8285</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-truck"></i>shipping</h3><p>:8086</p></div>
+              <div class="mf-node svc"><h3><i class="fa-solid fa-file-lines"></i>report</h3><p>:8088</p></div>
+              <div class="mf-node reg"><h3><i class="fa-solid fa-compass"></i>Eureka</h3><p>:8761</p></div>
             </div>
             <div class="mf-8">
-              <div class="mf-node db"><h3>apex_auth</h3></div>
-              <div class="mf-node db"><h3>apex_user</h3></div>
-              <div class="mf-node db"><h3>apex_inventory</h3></div>
-              <div class="mf-node db"><h3>apex_order</h3></div>
-              <div class="mf-node db"><h3>apex_payment</h3></div>
-              <div class="mf-node db"><h3>apex_shipping</h3></div>
-              <div class="mf-node db"><h3>apex_report</h3></div>
-              <div class="mf-node"><h3>no database</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_auth</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_user</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_inventory</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_order</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_payment</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_shipping</h3></div>
+              <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>apex_report</h3></div>
+              <div class="mf-node quiet"><h3>no database</h3></div>
             </div>
             <div class="mf-sub">
               <p class="mf-subhead">The other arrows · service calls carry an internal token</p>
               <div class="mf-row">
-                <div class="mf-node"><h3>order</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-cart-shopping"></i>order</h3></div>
                 <p class="mf-arrow">→ quote · reserve →</p>
-                <div class="mf-node"><h3>inventory</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-microchip"></i>inventory</h3></div>
                 <p class="mf-arrow">→ images →</p>
-                <div class="mf-node"><h3>MinIO :9000</h3></div>
+                <div class="mf-node"><h3><i class="fa-solid fa-box-open"></i>MinIO :9000</h3></div>
                 <p class="mf-arrow">→ cache →</p>
-                <div class="mf-node"><h3>cache :8087</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-bolt"></i>cache :8087</h3></div>
                 <p class="mf-arrow">→</p>
-                <div class="mf-node db"><h3>Redis :6379</h3></div>
+                <div class="mf-node db"><h3><i class="fa-solid fa-database"></i>Redis :6379</h3></div>
               </div>
               <div class="mf-row">
-                <div class="mf-node"><h3>auth · payment · shipping</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-gears"></i>auth · payment · shipping</h3></div>
                 <p class="mf-arrow">→ publish →</p>
-                <div class="mf-node"><h3>Kafka :9092</h3><p>four topics</p></div>
+                <div class="mf-node queue"><h3><i class="fa-solid fa-share-nodes"></i>Kafka :9092</h3><p>four topics</p></div>
                 <p class="mf-arrow">→</p>
-                <div class="mf-node"><h3>user · order · shipping · report</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-gears"></i>user · order · shipping · report</h3></div>
               </div>
               <div class="mf-row">
-                <div class="mf-node"><h3>payment</h3></div>
+                <div class="mf-node svc"><h3><i class="fa-solid fa-credit-card"></i>payment</h3></div>
                 <p class="mf-arrow">→ live POST →</p>
-                <div class="mf-node off"><h3>CHIP</h3><p>gate.chip-in.asia</p></div>
+                <div class="mf-node off"><h3><i class="fa-solid fa-building-columns"></i>CHIP</h3><p>gate.chip-in.asia</p></div>
                 <p class="mf-arrow">→ callback on 443 →</p>
-                <div class="mf-node core"><h3>gateway</h3></div>
+                <div class="mf-node core"><h3><i class="fa-solid fa-door-open"></i>gateway</h3></div>
               </div>
             </div>
           </div>
@@ -937,7 +1020,6 @@
             <div class="mf-col">
               <div class="mf-node wide">
                 <h3>Developer machine</h3>
-                <p>agent-pipeline.sh · mvn test · webapp build + e2e · smoke · push only with APEX_PUSH=true</p>
               </div>
               <p class="mf-arrow">↓ git push</p>
               <div class="mf-node wide">
@@ -945,39 +1027,12 @@
                 <p>syamil24/pc-build-microservices</p>
               </div>
             </div>
-            <div class="mf-branch">
-              <div class="mf-col">
-                <p class="mf-arrow">↓ push / PR</p>
-                <div class="mf-node">
-                  <h3>ci.yml · GitHub-hosted</h3>
-                  <p>Temurin 21 · mvn test · node 26 · Playwright e2e</p>
-                </div>
-                <div class="mf-row">
-                  <div class="mf-col">
-                    <p class="mf-arrow">↓ failure on a PR</p>
-                    <div class="mf-node ai">
-                      <h3>resolve.yml</h3>
-                      <p>Cursor agent edits the PR branch</p>
-                    </div>
-                  </div>
-                  <div class="mf-col">
-                    <p class="mf-arrow">↓ success on a master push</p>
-                    <div class="mf-node">
-                      <h3>deploy.yml</h3>
-                      <p>workflow_run</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mf-col">
-                <p class="mf-arrow">↓ pull request</p>
-                <div class="mf-node ai">
-                  <h3>review.yml · GitHub-hosted</h3>
-                  <p>review-rules.mjs + Cursor review agent · comments on the PR</p>
-                </div>
-              </div>
-            </div>
             <div class="mf-col">
+              <p class="mf-arrow">↓ master push</p>
+              <div class="mf-node">
+                <h3>deploy.yml</h3>
+                <p>workflow_run</p>
+              </div>
               <p class="mf-arrow">↓</p>
               <div class="mf-node">
                 <h3>apex-vps</h3>
@@ -1011,16 +1066,24 @@
               </div>
             </div>
           </div>
-          <p class="cap">There’s no model inside checkout. The agents show up on the change: one comments on the pull request, one repairs a red branch, and one can open a heal request from the server.</p>
+          <p class="cap">There’s no model inside checkout. A master push deploys on the shop machine. If it breaks, the chat agent can open a heal pull request.</p>
         </div>
         <aside class="notes">
-          Left is the laptop script. Middle is GitHub. The two teal cards are the agents: review and resolve. Deploy only runs after CI succeeds on master, on the VPS itself. The bottom bar is the heal loop, which the next slide opens up. Review comments are capped. Resolve must not merge and must not edit .env. A human still merges.
+          The laptop pushes to GitHub. A master push deploys on the VPS itself. The bottom bar is the heal loop, which the next slide opens up. A human still merges.
         </aside>
       </section>
 
       <section id="the-agent" class="dense">
-        <h3 class="kicker">05 · On the server</h3>
-        <p class="slide-topic">The agent that <strong>watches the shop</strong></p>
+        <div class="agent-title">
+          <div>
+            <h3 class="kicker">05 · On the server</h3>
+            <p class="slide-topic">The agent that <strong>watches the shop</strong></p>
+          </div>
+          <div class="agent-brands">
+            <p><img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@15.16.0/icons/langchain.svg">LangChain</p>
+            <p><img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@15.16.0/icons/langgraph.svg">LangGraph</p>
+          </div>
+        </div>
         <div class="content">
           <div class="journey">
             <p>1 · The shop</p>
@@ -1041,85 +1104,155 @@
                   <h3>every 15s</h3>
                   <p>pressure · port health · log grep</p>
                 </div>
-                <p class="mf-arrow">↓</p>
+                <p class="mf-arrow">↓ writes, does not chat</p>
                 <div class="mf-node">
-                  <h3>open.json incident</h3>
-                  <p>claimed once · 10-minute cooldown</p>
+                  <h3>open.json</h3>
+                  <p>skips a live incident · 10-minute cooldown</p>
                 </div>
-                <p class="mf-arrow">↓ vps_telegram alert → owner</p>
               </div>
               <div class="mf-sub">
                 <p class="mf-subhead">apex-chat.service · chat_agent</p>
                 <div class="mf-node">
-                  <h3>main.py</h3>
-                  <p>Telegram getUpdates long poll · one worker</p>
+                  <h3>main.py · urllib</h3>
+                  <p>getUpdates long poll · heal loop, 4 rounds</p>
                 </div>
-                <p class="mf-arrow">↓</p>
+                <p class="mf-arrow">↓ one LangChain tool loop a round</p>
                 <div class="mf-row">
                   <div class="mf-node ai">
                     <h3>create_agent</h3>
-                    <p>gemini-3.5-flash-lite</p>
+                    <p>CHAT_MODEL</p>
                   </div>
                   <div class="mf-node db">
                     <h3>SqliteSaver</h3>
-                    <p>thread id = chat id</p>
+                    <p>langgraph · chat id</p>
                   </div>
                 </div>
-                <p class="mf-arrow">↓</p>
                 <div class="mf-node">
                   <h3>TrimHistory</h3>
-                  <p>40-message window · turn repair</p>
+                  <p>LangChain middleware · 40 messages</p>
                 </div>
-                <p class="mf-arrow">↓</p>
-                <div class="mf-node">
-                  <h3>Gemini API</h3>
+                <div class="mf-node ai">
+                  <h3>google-genai · openai · anthropic</h3>
+                  <p>the adapter named by CHAT_MODEL</p>
                 </div>
               </div>
               <div class="mf-sub tool">
-                <p class="mf-subhead">Tools</p>
+                <p class="mf-subhead">Six tools</p>
                 <div class="mf-node">
                   <h3>observe_host · observe_service</h3>
-                  <p>health · heap · log tails</p>
+                  <p>stdlib · runs now</p>
                 </div>
                 <div class="mf-node">
                   <h3>operate_service</h3>
-                  <p>shop.sh · mvn package · application.yml</p>
+                  <p>shop jars now · ruamel.yaml after yes</p>
                 </div>
                 <div class="mf-node">
                   <h3>run_command · read_file</h3>
-                  <p>one guarded line · one repo file</p>
+                  <p>guard.py · allow, approve, refuse</p>
                 </div>
                 <div class="mf-node ai">
                   <h3>emergency_fix</h3>
-                  <p>Cursor SDK · composer-2.5</p>
+                  <p>@cursor/sdk · composer-2.5</p>
                 </div>
-                <p class="mf-arrow">↓ guard on change, read, and fix</p>
+                <p class="mf-arrow">↓ a change waits for yes or no</p>
                 <div class="mf-node off">
-                  <h3>guard.py</h3>
-                  <p>owner’s message · not the model’s reasoning</p>
+                  <h3>pending-approval.json</h3>
+                  <p>catastrophic commands stay refused</p>
                 </div>
               </div>
             </div>
-            <p class="mf-arrow">incident, claimed once → agent → the four tools · guard sits on change, read, and fix</p>
+            <p class="mf-arrow">open.json starts the loop · round 1 can replay a skill · a clear signal stores one</p>
             <div class="mf-row">
-              <div class="mf-node ai"><h3>emergency_fix</h3></div>
-              <p class="mf-arrow">→ heal-push.sh →</p>
+              <div class="mf-node ai"><h3>yes on emergency_fix</h3></div>
+              <p class="mf-arrow">→ @cursor/sdk →</p>
               <div class="mf-node"><h3>heal/* pull request</h3></div>
-              <p class="mf-arrow">→ when the owner asked to apply →</p>
+              <p class="mf-arrow">→ only if the owner asked to apply →</p>
               <div class="mf-node human"><h3>mvn package · shop.sh</h3></div>
             </div>
             <div class="mf-sub mem">
               <p class="mf-subhead">~/.apex-heal</p>
               <div class="mf-row">
-                <div class="mf-node db"><h3>skills.json</h3><p>recovered fixes</p></div>
+                <div class="mf-node db"><h3>skills.json</h3><p>verified shop-jar replay</p></div>
+                <div class="mf-node db"><h3>chat-checkpoints.sqlite</h3><p>langgraph thread</p></div>
                 <div class="mf-node"><h3>imported notes</h3><p>pinned by a hash</p></div>
               </div>
             </div>
           </div>
-          <p class="cap">Same Cursor SDK, two homes. In GitHub Actions it reviews a pull request. On the VPS it watches the running shop. Neither one merges by itself.</p>
+          <p class="cap">LangChain runs each round. LangGraph keeps the chat. A change waits for yes, and a human still merges.</p>
         </div>
         <aside class="notes">
-          Monitor every 15 seconds. An incident is claimed once. The agent can look, operate, or open a heal PR. guard.py checks what the owner typed, not the model’s private reasoning. It does not restart the shop unless the owner asked to apply. The cloud path and this VPS path are the two Cursor agents in the system.
+          The monitor only writes open.json. main.py polls Telegram with urllib and heals an incident for at most four rounds. Each round is one LangChain create_agent call. TrimHistory keeps 40 messages. SqliteSaver is the LangGraph checkpointer. The model adapter follows CHAT_MODEL. Shop-jar restart, stop, heap, logs, and smoke run now. Config uses ruamel.yaml only after yes. guard.py allows, asks, or refuses a shell line. emergency_fix waits for yes, then the Cursor SDK edits Java and heal-push.sh opens the pull request. Packaging runs only if the owner asked to apply. The same SDK reviews pull requests in GitHub Actions. Neither path merges by itself.
+        </aside>
+      </section>
+
+      <section id="hermes" class="dense">
+        <h3 class="kicker">05 · The other way</h3>
+        <p class="slide-topic">Same shop watch. <strong>Plug in Hermes.</strong></p>
+        <div class="content">
+          <div class="journey">
+            <p>1 · The shop</p>
+            <p>2 · The pipeline</p>
+            <p>3 · The agent</p>
+            <p class="on">4 · Hermes</p>
+          </div>
+          <div class="stem">
+            <p>Hermes replaces apex-chat. The monitor, shop.sh, and this repository stay.</p>
+          </div>
+          <div class="mf">
+            <div class="mf-row">
+              <div class="mf-node">
+                <h3><i class="fa-solid fa-heart-pulse"></i>open.json</h3>
+                <p>the monitor already writes this</p>
+              </div>
+              <p class="mf-arrow">→ cron, 1 min →</p>
+              <div class="mf-node">
+                <h3>apex_incident.py</h3>
+                <p>wake only for a new incident</p>
+              </div>
+              <p class="mf-arrow">→</p>
+              <div class="mf-node ai">
+                <h3><i class="fa-solid fa-plug"></i>Hermes agent</h3>
+                <p>apex-ops skill · repo as the working directory</p>
+              </div>
+              <p class="mf-arrow">→</p>
+              <div class="mf-node human">
+                <h3>shop.sh</h3>
+                <p>terminal tool, in this repo</p>
+              </div>
+            </div>
+            <div class="mf-row">
+              <div class="mf-node wide">
+                <h3>Owner on the same Telegram bot</h3>
+                <p>stop apex-chat first · Telegram allows one poller</p>
+              </div>
+              <p class="mf-arrow">↔</p>
+              <div class="mf-node off">
+                <h3>approvals: smart</h3>
+                <p>deny rules always block</p>
+              </div>
+            </div>
+          </div>
+          <div class="mf-sub mem">
+            <p class="mf-subhead">On the VPS, not in git</p>
+            <div class="mf-row">
+              <div class="mf-node"><h3>config.yaml</h3><p>model · repo cwd · apex-ops · deny rules</p></div>
+              <div class="mf-node"><h3>apex-ops/SKILL.md</h3><p>ports · health · shop.sh · the rules</p></div>
+              <div class="mf-node"><h3>fix-* skills</h3><p>written after a fix works</p></div>
+            </div>
+          </div>
+          <div class="hermes-choice">
+            <div class="card good">
+              <h3><i class="fa-solid fa-bolt"></i> What you skip</h3>
+              <p>No LangChain, no LangGraph, and no seven tools to maintain. The setup is a config file, one skill, and a short gate script on the VPS. None of it lives in this repository.</p>
+            </div>
+            <div class="card warn">
+              <h3><i class="fa-solid fa-scale-balanced"></i> Where the rules move</h3>
+              <p>apex-chat enforces its limits in code. Hermes asks a second model to judge commands, blocks the deny list, and follows skills it writes for itself after a fix works.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          This is the build-versus-buy comparison. Hermes uses the same bot token, so apex-chat must be stopped or Telegram returns 409 Conflict. The monitor and shop.sh do not change. config.yaml points the terminal at this repo and auto-loads the apex-ops skill. A one-minute cron runs apex_incident.py, which claims open.json and wakes the agent only for a new incident. The speed comes from not writing the tool loop. The limit is that safety is a skill and a deny list, not guard.py.
         </aside>
       </section>
 
@@ -1153,55 +1286,26 @@
         </aside>
       </section>
 
-      <section id="the-money" class="dense has-note">
+      <section id="the-money" class="dense">
         <h3 class="kicker">06 · The money</h3>
         <p class="slide-topic">The spending is real. <strong>The payoff isn't here yet.</strong></p>
         <div class="content">
-          <p class="grouplab">Each company's spending plan for this year. Same kind of number.</p>
-          <div style="display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 16px;">
-            <div>
-              <p><strong>Amazon</strong> · about $220B</p>
-              <div class="meter"><span style="width: 100%;"></span></div>
-              <p class="cap">Free cash flow −$42.4B over 12 months, though AWS revenue still grew 39%.</p>
-              <p style="margin-top: 10px;"><strong>Alphabet</strong> · up to $205B</p>
-              <div class="meter"><span style="width: 93%;"></span></div>
-              <p class="cap">Free cash flow −$9.1B in Q3 2026. That's one quarter, not the whole year.</p>
-              <p style="margin-top: 10px;"><strong>Microsoft</strong> · about $170B</p>
-              <div class="meter"><span style="width: 77%;"></span></div>
-              <p class="cap">Still cash-positive last quarter at +$18.6B, even after spending $45.2B on infrastructure that quarter. It's also raising $25B in bonds.</p>
-            </div>
-            <div class="card warn">
-              <p class="stat-n">−$80B</p>
-              <p><strong style="color: var(--text-color);">Anthropic isn't on that bar.</strong> This is its net loss for the first half of 2026, from its IPO filing. It's an AI model company's loss, not a cloud spending plan. Sales are growing, but the filing doesn't show a profit.</p>
-            </div>
+          <div class="money-split">
+            <figure>
+              <img class="shot" alt="Stacked bars of capital spending by Meta, Microsoft, Amazon, and Alphabet, rising sharply after ChatGPT, with later years marked as forecasts." src="assets/capex-hyperscalers.jpg">
+              <figcaption>Financial Times. Data from company 10-K filings and S&amp;P Global Market Intelligence. The shaded years are forecasts.</figcaption>
+            </figure>
+            <figure>
+              <img class="shot" alt="The Wrap headline from 26 October 2026: Anthropic reveals an $80.7 billion loss and $16.3 billion in revenue in its IPO filing." src="assets/anthropic-headline.jpg">
+              <figcaption>The Wrap, 26 October 2026. Anthropic is not a bar on that chart. This is a model company's filing, and the story says accounting adjustments drove most of the loss.</figcaption>
+            </figure>
           </div>
-          <p class="cap">Add Meta, and the four of them plan to spend over $740 billion this year. Cloud sales are up. The bars show the spending. The cash notes under them cover different time periods, so they're not on the same axis. The payoff is the part that's running late.</p>
         </div>
-        <p class="footnote">Late October 2026 earnings, as reported by TechCrunch and CNBC.</p>
         <aside class="notes">
-          Sources if someone asks: TechCrunch, 30 Oct 2026, “Cracks are emerging in the AI spending boom.” CNBC, 31 Oct 2026, on Anthropic’s prospectus: $80 billion net loss for the first half of 2026. Microsoft is the honest exception on free cash flow. Do not say every company is losing cash. Say the build is bigger than the profit so far. Do not forecast a crash. The point is the return is not in yet.
-        </aside>
-      </section>
+          Left picture first. The line marks ChatGPT's release. Meta, Microsoft, Amazon, and Alphabet are stacked, so the height is their combined capital spending. The shaded part is a forecast, not cash already spent. Source is the Financial Times, from 10-K filings and S&amp;P Global Market Intelligence. Do not invent a total for 2030 off the picture.
 
-      <section id="how-wide">
-        <h3 class="kicker">06 · How much it can already do</h3>
-        <p class="slide-topic">Same AI, <strong>totally different jobs</strong></p>
-        <div class="content">
-          <div class="stem">
-            <p>It's the same Claude. It didn't get a new feature between these two people.</p>
-          </div>
-          <p class="flow-arrow down">it does whatever you hand it</p>
-          <div style="display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px;">
-            <div class="card">
-              <h3><i class="fa-solid fa-window-maximize"></i> One person, one product</h3>
-              <p class="text-lg">“I use Claude to build the website.” Pages, layout, a form, deploying it. The job ends when the site's done.</p>
-            </div>
-            <div class="card hot">
-              <h3><i class="fa-solid fa-layer-group"></i> Someone else, the whole workload</h3>
-              <p class="text-lg">The same Claude writes the posts, drafts the ads, reads last month’s sales, and suggests the next campaign. Content, marketing, and analysis, all in one chat.</p>
-            </div>
-          </div>
-        </div>
+          Then the headline. The Wrap, 26 October 2026: Anthropic's IPO filing showed an $80.7 billion net loss and $16.3 billion of revenue for the first half of 2026. The deck under the headline says accounting adjustments drove most of that loss, so do not say Anthropic spent $80 billion in cash. It is not on the chart. Do not say the cloud companies lost $80 billion. Do not forecast a crash. The point is the build is ahead of the payoff.
+        </aside>
       </section>
 
       <section id="who-sees">
@@ -1228,7 +1332,7 @@
 
       <section id="the-prompt">
         <h3 class="kicker">06 · The tool and the person</h3>
-        <p class="slide-topic">Same AI. <strong>The prompt is the skill.</strong></p>
+        <p class="slide-topic">Same AI. <strong>Knowing the domain is the skill.</strong></p>
         <div class="content">
           <div class="stem">
             <p>Same payment gateway (we're keeping XX unnamed). Same AI model.</p>
