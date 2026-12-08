@@ -97,7 +97,7 @@
             <p class="flow-arrow">→</p>
             <div class="card">
               <h3><i class="fa-solid fa-compass"></i> 02 · Definition</h3>
-              <p>What “agentic” really means, the names the work picked up, and when you do (and don't) need one.</p>
+              <p>What “agentic” really means, and the names the work picked up.</p>
             </div>
             <p class="flow-arrow">→</p>
             <div class="card">
@@ -369,30 +369,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <section id="workflow-or-agent">
-        <h3 class="kicker">02 · Do you even need one?</h3>
-        <p class="slide-topic">Workflow or agent: <strong>who picks the next step?</strong></p>
-        <div class="content">
-          <div class="tension">
-            <div class="card good">
-              <h3><i class="fa-solid fa-diagram-project"></i> Workflow</h3>
-              <p class="text-lg">Your code decides the steps. The AI might fill in one of them, like writing the reply.</p>
-              <p class="text-lg" style="margin-top: 10px;">“Where's my order?” Look up the order, format the status, send it. Same path every time: cheap, fast, easy to test.</p>
-            </div>
-            <div class="break"><p>known path<br>or not?</p></div>
-            <div class="card hot">
-              <h3><i class="fa-solid fa-gears"></i> Agent</h3>
-              <p class="text-lg">The model decides the steps, based on what it observes.</p>
-              <p class="text-lg" style="margin-top: 10px;">“Why did the deploy fail?” Which log to read, which service to check next, depends on what the last check found. You can't write that path in advance.</p>
-            </div>
-          </div>
-          <p class="cap">Start with a workflow. Reach for an agent only when the path depends on what it finds. In the demo, the health monitor is a workflow: the same checks every 15 seconds. The chat agent that investigates the incident is an agent.</p>
-        </div>
-        <aside class="notes">
-          This is the “when you don't need one” promised on the roadmap. Most production AI is a workflow with one model call inside it. Agents cost more, are slower, and are harder to test, so they need a reason. Point forward: apex-monitor is a workflow, apex-chat is an agent.
-        </aside>
       </section>
 
       <section id="desks">
@@ -817,35 +793,6 @@
         <aside class="notes">
           Malaysia’s 5G operator, built with AWS and partner Axrail. AiDaH is AI-Driven Agentic Helpdesk. Started from two pilot agents in late 2025. Only give the timeline if asked: Q1 2026 helpdesk, mid-year six agents, Q3 live for 50 L2 and branch users.
         </aside>
-      </section>
-
-      <section id="umobile-traditional" class="dense aidah" data-background-color="#232F3E">
-        <h3 class="kicker">04 · AiDaH · traditional AI</h3>
-        <p class="slide-topic">The AI <strong>drafts the reply</strong>. The person still <strong>does the checking</strong>.</p>
-        <div class="content">
-          <div class="aidah-quote">
-            <p>“Mobile data not working overseas.”</p>
-          </div>
-          <div class="aidah-row two">
-            <div class="card">
-              <h3><i class="fa-solid fa-pen"></i> What the AI does</h3>
-              <ul>
-                <li>Helps draft a response</li>
-                <li>Suggests troubleshooting steps</li>
-              </ul>
-            </div>
-            <div class="card hot">
-              <h3><i class="fa-solid fa-user"></i> What the person still does</h3>
-              <ul>
-                <li>Checks roaming status</li>
-                <li>Verifies eligibility</li>
-                <li>Raises the ticket</li>
-                <li>Sends the final reply</li>
-              </ul>
-            </div>
-          </div>
-          <p class="cap">A writing assistant. The systems are still opened by hand.</p>
-        </div>
       </section>
 
       <section id="umobile-agentic" class="dense aidah" data-background-color="#232F3E">
