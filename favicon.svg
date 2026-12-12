@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Agentic AI">
+  <rect width="32" height="32" rx="7" fill="#3C1E5C"/>
+  <path d="M 10.71 10.89 A 7.35 7.35 0 1 0 17.28 8.76" fill="none" stroke="#E4C56A" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 19.43 7.71 L 14.47 8.81 L 19.01 11.08 Z" fill="#E4C56A"/>
+  <circle cx="16.00" cy="23.35" r="2.6" fill="#8ED9D1"/>
+</svg>
