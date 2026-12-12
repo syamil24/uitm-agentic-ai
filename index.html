@@ -38,7 +38,7 @@
         <div class="content">
           <div class="bio">
             <div class="bio-portrait">
-              <img src="assets/portrait.png" alt="Portrait">
+              <img src="assets/portrait-v2.jpg" alt="Portrait">
             </div>
             <div class="bio-path">
               <div class="bio-step">
@@ -102,7 +102,7 @@
             <p class="flow-arrow">→</p>
             <div class="card">
               <h3><i class="fa-solid fa-toolbox"></i> 03 · Toolbox</h3>
-              <p>Your editor is probably already an agent. Then how to build one, including a knowledge graph.</p>
+              <p>Your editor is probably already an agent. Then how to build one.</p>
             </div>
           </div>
           <p class="flow-arrow down">↓</p>
@@ -135,24 +135,24 @@
         <h3 class="kicker">01 · 2022</h3>
         <p class="slide-topic">30 Nov 2022 — <strong>ChatGPT</strong> quietly shows up</p>
         <div class="content">
-          <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 22px; flex: 1;">
+          <div class="y2022">
             <div>
-              <p class="text-xl">OpenAI just dropped <strong>ChatGPT</strong> online, no big launch event. You type, it answers. But you still do all the work.</p>
+              <p class="text-lg">OpenAI just dropped <strong>ChatGPT</strong> online, no big launch event. You type, it answers. But you still do all the work.</p>
               <div class="chain">
                 <div class="step"><h3>Five days</h3><p>Around 1 million people signed up.</p></div>
                 <p class="flow-arrow down">↓</p>
-                <div class="step"><h3>Two months</h3><p>Around 100 million, according to a UBS estimate.</p></div>
+                <div class="step"><h3>Two months</h3><p>Around 100 million. Threads was faster. The older apps took years.</p></div>
                 <p class="flow-arrow down">↓</p>
                 <div class="step wait"><h3>Still just a text box</h3><p>It can't check stock, open your files, or click anything.</p></div>
               </div>
             </div>
-            <div class="hero-stat">
-              <p class="stat-n">100M</p>
-              <p>people in about two months. Basically a search box that talks back.</p>
-            </div>
+            <figure>
+              <img alt="Bar chart of time to reach 100 million users: Threads 5 days, ChatGPT 2 months, TikTok 9 months, and older apps measured in years." src="assets/chatgpt-100m.jpg">
+              <figcaption>Time to 100 million users. PwC Analysis. Chart by Genuine Impact.</figcaption>
+            </figure>
           </div>
         </div>
-        <aside class="notes">Ask who remembers their first chat. Then say: that product could not check a stock level or open a ticket. Everything after this slide is about closing that gap. Source: Reuters, Feb 2023, citing UBS. OpenAI research preview, 30 Nov 2022.</aside>
+        <aside class="notes">Ask who remembers their first chat. Then the chart: ChatGPT took about two months, Threads five days, TikTok nine months, and the older apps years. Do not read every bar, and do not read the misspelled Snapchat label. The two-month figure matches the UBS estimate reported by Reuters in February 2023. Then say: that product could not check a stock level or open a ticket. Everything after this slide is about closing that gap. OpenAI research preview, 30 Nov 2022.</aside>
       </section>
 
       <section id="year-2023">
@@ -398,7 +398,7 @@
             </div>
             <div class="card">
               <h3><i class="fa-solid fa-database"></i> Questions over data</h3>
-              <p>“Which GPU sold the most in October?” turns into a database query. The database still checks if you're allowed to see it.</p>
+              <p>“What were total sales last month?” turns into a database query. The database still checks if you're allowed to see it.</p>
             </div>
           </div>
           </div>
@@ -631,89 +631,6 @@
         </div>
         <aside class="notes">
           Do not sort these into layers. Each one is a way to build the loop from section 02. Most of them you import and write code with. TrueForge and DeepSeek Harness you start and then configure, so they are the quickest way to a working agent. The shop demo uses LangChain and LangGraph, and the Hermes slide is the ready-made route. DeepSeek Harness is a developer preview with breaking changes, so do not suggest building a final-year project on it yet. The tools themselves cost nothing; you pay for the model you plug in.
-        </aside>
-      </section>
-
-      <section id="graph-what">
-        <h3 class="kicker">03 · Knowledge graph</h3>
-        <p class="slide-topic">A data layer for <strong>highly connected data</strong></p>
-        <div class="content">
-          <div class="kg-split">
-            <div>
-              <p class="text-lg">Think of a knowledge graph as a data layer that sits across your other data stores. It comes into play when the data is highly connected, and the links matter as much as the rows.</p>
-              <div class="layers" style="margin-top: 14px;">
-                <div class="layer"><h3>Entity</h3><p>A thing: a customer, a plan, a device.</p></div>
-                <div class="layer"><h3>Relationship</h3><p>A named link: customer “has plan” mobile plan.</p></div>
-                <div class="layer"><h3>Triple</h3><p>One fact: subject, relationship, object.</p></div>
-                <div class="layer"><h3>Ontology</h3><p>The rules: which things exist, and which links are allowed.</p></div>
-              </div>
-            </div>
-            <img alt="A knowledge graph: Customer linked to a mobile plan, a device, a policy, and a ticket" src="assets/knowledge-graph.jpg">
-          </div>
-        </div>
-        <aside class="notes">
-          Ontology: the model of what kinds of things exist and which links are allowed. Semantics: what those links mean. A triple is one fact, subject–relationship–object, such as Customer — has plan — Mobile plan. Inference is a new fact the graph can derive from rules you already stored. The picture is a teaching figure, not a screenshot from a product.
-        </aside>
-      </section>
-
-      <section id="graph-tools">
-        <h3 class="kicker">03 · Knowledge graph · tools</h3>
-        <p class="slide-topic"><strong>Four ways</strong> people build one</p>
-        <div class="content">
-          <div class="logos" style="grid-template-columns: repeat(4, 1fr);">
-            <div class="logo">
-              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@14.15.0/icons/neo4j.svg">
-              <p>Neo4j</p>
-              <p class="role">a property graph. You ask for a path with Cypher.</p>
-            </div>
-            <div class="logo">
-              <img alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/amazonaws.svg">
-              <p>Amazon Neptune</p>
-              <p class="role">the same idea, hosted on AWS.</p>
-            </div>
-            <div class="logo">
-              <div class="mark" style="background:#1F6A64;color:#F6F1E8;">GD</div>
-              <p>GraphDB</p>
-              <p class="role">an RDF graph for an ontology. Query it with SPARQL.</p>
-            </div>
-            <div class="logo">
-              <div class="mark" style="background:#1e3a5f;color:#bfdbfe;">GR</div>
-              <p>GraphRAG</p>
-              <p class="role">Microsoft’s graph built from documents.</p>
-            </div>
-          </div>
-        </div>
-        <aside class="notes">
-          Cypher is Neo4j’s query language: you describe a pattern, such as a customer connected by “uses” to a device. SPARQL is the query language for RDF graphs, which is where an ontology usually lives. GraphRAG builds a graph out of documents so a question can follow entities, not only similar paragraphs. Do not claim the shop’s inventory service is a graph database.
-        </aside>
-      </section>
-
-      <section id="graph-uses">
-        <h3 class="kicker">03 · Knowledge graph · use cases</h3>
-        <p class="slide-topic">Where <strong>the links</strong> are the answer</p>
-        <div class="content">
-          <div class="kg-cases">
-            <div class="card">
-              <h3><i class="fa-solid fa-id-card"></i> Customer 360</h3>
-              <p>One person shows up as an account, a device, a plan, and a ticket. The graph is how you see they are the same customer.</p>
-            </div>
-            <div class="card">
-              <h3><i class="fa-solid fa-user-secret"></i> Fraud</h3>
-              <p>Accounts that share a device, a card, or an address. The shared link is the signal.</p>
-            </div>
-            <div class="card">
-              <h3><i class="fa-solid fa-route"></i> Troubleshooting</h3>
-              <p>A fault, the next check, and the fix, stored as a path. An agent walks that path instead of inventing the steps.</p>
-            </div>
-            <div class="card">
-              <h3><i class="fa-solid fa-scale-balanced"></i> Policy</h3>
-              <p>Which product, which rule, and who is allowed it. The answer is a path through connected data.</p>
-            </div>
-          </div>
-          <p class="cap">Where the agent comes in: the graph is one of its tools. Instead of guessing the next step, it queries the graph and follows the path. Fastweb and Vodafone do this with call-centre troubleshooting steps in Neo4j.</p>
-        </div>
-        <aside class="notes">
-          If you want one real company: Fastweb and Vodafone keep call-centre troubleshooting steps in Neo4j. The agent walks that path and briefs the person on the phone. It does not talk to the customer. Do not use the old DDR4 and DDR5 shop example. That was a parts-fit question, and it is not this section anymore.
         </aside>
       </section>
 
@@ -1242,16 +1159,33 @@
               <img class="shot" alt="Stacked bars of capital spending by Meta, Microsoft, Amazon, and Alphabet, rising sharply after ChatGPT, with later years marked as forecasts." src="assets/capex-hyperscalers.jpg">
               <figcaption>Financial Times. Data from company 10-K filings and S&amp;P Global Market Intelligence. The shaded years are forecasts.</figcaption>
             </figure>
-            <figure>
-              <img class="shot" alt="The Wrap headline from 26 October 2026: Anthropic reveals an $80.7 billion loss and $16.3 billion in revenue in its IPO filing." src="assets/anthropic-headline.jpg">
-              <figcaption>The Wrap, 26 October 2026. Anthropic is not a bar on that chart. This is a model company's filing, and the story says accounting adjustments drove most of the loss.</figcaption>
-            </figure>
+            <div>
+              <figure>
+                <img class="shot" alt="The Wrap headline from 26 October 2026: Anthropic reveals an $80.7 billion loss and $16.3 billion in revenue in its IPO filing." src="assets/anthropic-headline.jpg">
+                <figcaption>The Wrap, 26 October 2026. The headline is the net loss. The filing splits it underneath.</figcaption>
+              </figure>
+              <div class="loss-fig">
+                <div>
+                  <p class="n">$80.7B</p>
+                  <p>Net loss. The headline.</p>
+                </div>
+                <div class="mark">
+                  <p class="n">$72.4B</p>
+                  <p>Not cash. Notes marked up as the valuation rose.</p>
+                </div>
+                <div class="ops">
+                  <p class="n">$693M</p>
+                  <p>Operating loss. The cost of running it.</p>
+                </div>
+              </div>
+              <p class="cap">Same six months, first half of 2026. Anthropic S-1, filed 26 October 2026. Revenue was $16.3 billion.</p>
+            </div>
           </div>
         </div>
         <aside class="notes">
           Left picture first. The line marks ChatGPT's release. Meta, Microsoft, Amazon, and Alphabet are stacked, so the height is their combined capital spending. The shaded part is a forecast, not cash already spent. Source is the Financial Times, from 10-K filings and S&amp;P Global Market Intelligence. Do not invent a total for 2030 off the picture.
 
-          Then the headline. The Wrap, 26 October 2026: Anthropic's IPO filing showed an $80.7 billion net loss and $16.3 billion of revenue for the first half of 2026. The deck under the headline says accounting adjustments drove most of that loss, so do not say Anthropic spent $80 billion in cash. It is not on the chart. Do not say the cloud companies lost $80 billion. Do not forecast a crash. The point is the build is ahead of the payoff.
+          Then the headline, then the three numbers from the same S-1, six months ended 30 June 2026. Net loss $80.7 billion. Of that, $72.4 billion is the non-cash change in fair value of convertible notes, derivative liabilities, and SAFEs, because the company's valuation rose. Operating loss was $693 million: revenue of $16.3 billion minus the cost of running the business. Do not say Anthropic spent $80 billion in cash. Do not say the cloud companies lost $80 billion. If asked whether they were profitable: their own adjusted net income, which also strips out stock-based pay, was a $2.7 billion profit. That is their non-GAAP number, not cash in the bank. Do not forecast a crash. The point is the build is ahead of the payoff.
         </aside>
       </section>
 
